@@ -178,38 +178,11 @@ GOAL_SEQUENCES = {
             ]
         ],
     ),
-    # Local-business pack: a plumber, a dentist, a roofer, or an agency serving them.
-    "found": (
-        "Get Found Locally",
-        [
-            [
-                (
-                    "google-business-profile",
-                    "Close the profile gaps against the top 3 in the map pack, where most local calls start",
-                )
-            ],
-            [
-                (
-                    "local-seo-plan",
-                    "Decide which services and towns earn a page before writing any",
-                )
-            ],
-            [
-                (
-                    "service-area-pages",
-                    "Write the pages the plan approved, each with real local proof",
-                )
-            ],
-        ],
-    ),
+    # Conversion and B2B prospecting (OmniClinic: clinics as clients).
     "chosen": (
         "Get Chosen",
         [
             [
-                (
-                    "reviews",
-                    "Fix review pace and replies; rating and recency decide who gets the call",
-                ),
                 (
                     "first-screen-check",
                     "Check the phone view: number, promise and proof on the first screen",
@@ -224,25 +197,9 @@ GOAL_SEQUENCES = {
         ],
     ),
     "calls": (
-        "Make the Phone Ring",
+        "Paid Ads",
         [
-            [
-                (
-                    "google-ads-tracking",
-                    "Count calls and forms first, so the ads bid on real leads",
-                ),
-                (
-                    "speed-to-lead",
-                    "Stop losing the leads you already get: missed calls and slow replies",
-                ),
-            ],
             [("paid-ads", "Write and structure the campaigns on clean tracking")],
-            [
-                (
-                    "ads-incrementality-check",
-                    "After a few weeks of spend, check the ads add calls instead of taking credit",
-                )
-            ],
         ],
     ),
     "clients": (
@@ -306,10 +263,6 @@ CAP_ENHANCES = {
         "landing-page",
         "programmatic-seo",
         "start-here",
-        "google-business-profile",
-        "local-seo-plan",
-        "service-area-pages",
-        "reviews",
         "first-screen-check",
         "find-local-clients",
         "pitch-the-fix",
@@ -323,9 +276,6 @@ CAP_ENHANCES = {
         "ai-search",
         "positioning-angles",
         "lead-magnet",
-        "google-business-profile",
-        "local-seo-plan",
-        "reviews",
         "find-local-clients",
         "long-form-article",
     ],
@@ -335,23 +285,18 @@ CAP_ENHANCES = {
         "social-content",
         "content-atomizer",
     ],
-    "creative": ["creative", "paid-ads", "landing-page", "meta-ads"],
+    "creative": ["creative", "paid-ads", "landing-page"],
     "esp": ["email-sequences", "newsletter", "lead-magnet"],
-    "analytics": ["performance-review", "keyword-research", "ads-incrementality-check"],
+    "analytics": ["performance-review", "keyword-research"],
     "search-console": [
         "performance-review",
         "seo-content",
         "keyword-research",
-        "local-seo-plan",
-        "service-area-pages",
         "site-audit",
     ],
     "ads": [
         "paid-ads",
         "performance-review",
-        "google-ads-tracking",
-        "ads-incrementality-check",
-        "meta-ads",
     ],
     "social-api": ["social-content", "performance-review"],
     "scheduling": ["content-atomizer", "social-content"],
@@ -364,22 +309,21 @@ ADVISOR_BY_GOAL = {
     "authority": ["social-data", "web-scrape", "social-api"],
     "launch": ["creative", "esp", "ads"],
     "unsure": ["web-scrape", "social-data", "esp"],
-    "found": ["web-scrape", "search-console", "analytics"],
     "chosen": ["web-scrape", "analytics", "esp"],
     "calls": ["ads", "analytics", "web-scrape"],
     "clients": ["web-scrape", "social-data", "esp"],
 }
 
 ADVISOR_LINES = {
-    "web-scrape": "For optimal results add FIRECRAWL_API_KEY: research pulls full pages instead of summaries (see TOOLS.md).",
-    "social-data": "For optimal results add SCRAPECREATORS_API_KEY: audience and competitor research reads real posts and comments (see TOOLS.md).",
-    "creative": "For optimal results add REPLICATE_API_TOKEN: /creative generates and scores images and video (see TOOLS.md).",
-    "esp": "For optimal results add your ESP key (Kit or Beehiiv): sequences push straight to your list (see TOOLS.md).",
-    "analytics": "For optimal results connect GA4 or PostHog: /performance-review learns from your real numbers (see TOOLS.md).",
-    "search-console": "For optimal results connect Search Console: keyword and content work uses your real queries (see TOOLS.md).",
-    "ads": "For optimal results add your Meta or Google Ads token: /paid-ads reads real campaign data (see TOOLS.md).",
-    "social-api": "For optimal results add X_BEARER_TOKEN: /social-content learns from your post performance (see TOOLS.md).",
-    "scheduling": "For optimal results add BUFFER_ACCESS_TOKEN: atomized posts can be scheduled directly (see TOOLS.md).",
+    "web-scrape": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
+    "social-data": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
+    "creative": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
+    "esp": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
+    "analytics": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
+    "search-console": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
+    "ads": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
+    "social-api": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
+    "scheduling": "Farcholabs fork: no third-party keys. The free path is the only path (see PRIVACY.md).",
     "web-search": "Web search is available in Claude Code by default; nothing to add.",
 }
 

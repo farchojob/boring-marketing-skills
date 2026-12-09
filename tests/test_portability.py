@@ -82,10 +82,10 @@ class Portability(unittest.TestCase):
         project = Path(tempfile.mkdtemp())
         layouts = npx_layout(project)
         script = layouts["claude-code"] / "start-here" / "scripts" / "route.py"
-        result = subprocess.run([sys.executable, str(script), "--task", "reviews"],
+        result = subprocess.run([sys.executable, str(script), "--task", "first-screen-check"],
                                 capture_output=True, text=True, cwd=project)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('"task": "reviews"', result.stdout)
+        self.assertIn('"task": "first-screen-check"', result.stdout)
         self.assertNotIn('"error"', result.stdout)
 
     @unittest.skipUnless(os.environ.get("BMS_NPX_TEST") == "1", "set BMS_NPX_TEST=1 to run the real npx skills CLI")

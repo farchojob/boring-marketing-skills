@@ -266,30 +266,19 @@ PYEOF
 fi
 
 # ---------------------------------------------------------------------------
-# Check 6: Optional API keys
+# Check 6: Farcholabs privacy (no keys, no .env)
 # ---------------------------------------------------------------------------
 echo ""
-echo -e "${BOLD}  API Keys (optional)${RESET}"
-if [[ -n "${REPLICATE_API_TOKEN:-}" ]]; then
-  HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 \
-    -H "Authorization: Bearer $REPLICATE_API_TOKEN" \
-    "https://api.replicate.com/v1/account" 2>/dev/null || echo "000")
-  if [[ "$HTTP_STATUS" == "200" ]]; then
-    check_pass "Replicate API token valid"
-  elif [[ "$HTTP_STATUS" == "000" ]]; then
-    check_warn "Replicate API - could not reach api.replicate.com"
-  else
-    check_warn "Replicate API token present but returned HTTP $HTTP_STATUS"
-  fi
+echo -e "${BOLD}  Privacy (Farcholabs fork)${RESET}"
+ENV_FOUND=$(find "$ROOT" \( -name ".env" -o -name ".env.*" \) 2>/dev/null | grep -v node_modules | head -5 || true)
+if [[ -n "$ENV_FOUND" ]]; then
+  check_fail "Found .env files (this fork runs without keys): $ENV_FOUND"
 else
-  check_warn "REPLICATE_API_TOKEN not set (needed for /creative)"
+  check_pass "No .env files"
 fi
-
-if [[ -n "${FIRECRAWL_API_KEY:-}" ]]; then
-  check_pass "FIRECRAWL_API_KEY set (enhanced scraping available)"
-else
-  check_warn "FIRECRAWL_API_KEY not set (research skills fall back to WebFetch/WebSearch)"
-fi
+for v in FIRECRAWL_API_KEY REPLICATE_API_TOKEN EXA_API_KEY DATAFORSEO_LOGIN SCRAPECREATORS_API_KEY OPENAI_API_KEY META_ACCESS_TOKEN KIT_API_KEY BEEHIIV_API_KEY PAGESPEED_API_KEY; do
+  if [[ -n "${!v:-}" ]]; then check_warn "$v is set in this shell; the skills will not use it"; fi
+done
 
 # ---------------------------------------------------------------------------
 # Summary

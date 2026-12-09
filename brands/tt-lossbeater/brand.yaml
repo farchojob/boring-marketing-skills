@@ -1,0 +1,12 @@
+brand:
+  name: TT Lossbeater
+  slug: tt-lossbeater
+  url: https://tt-lossbeater.com
+  created: 2026-12-09
+  updated: 2026-12-09
+  category: table tennis pre-match analytics for bettors (web, Android, iOS)
+  depth: lite
+  services: [Free plan, Pro plan EUR 29.99/month, Telegram channels (free and Pro)]
+
+files:
+  preferences.md: { updated: 2026-12-09, owner: start-here }

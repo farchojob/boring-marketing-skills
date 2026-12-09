@@ -1,0 +1,12 @@
+brand:
+  name: SliceStats
+  slug: slicestats
+  url: https://slicestats.app
+  created: 2026-12-09
+  updated: 2026-12-09
+  category: tennis pre-match analytics (web, Android, iOS)
+  depth: lite
+  services: [Free plan, Pro plan EUR 29.99/month]
+
+files:
+  preferences.md: { updated: 2026-12-09, owner: start-here }

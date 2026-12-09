@@ -1,0 +1,11 @@
+brand:
+  name: OmniClinic OS
+  slug: omniclinic
+  created: 2026-12-09
+  updated: 2026-12-09
+  category: clinic management SaaS for Colombia and Mexico (pre-launch)
+  depth: lite
+  services: [scheduling and clinical records, WhatsApp AI receptionist (planned, not built)]
+
+files:
+  preferences.md: { updated: 2026-12-09, owner: start-here }

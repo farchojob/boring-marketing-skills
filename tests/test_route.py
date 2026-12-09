@@ -119,9 +119,8 @@ class Route(unittest.TestCase):
 
     def test_local_goals_route_to_the_local_pack(self):
         expected = {
-            "found": "google-business-profile",
-            "chosen": "reviews",
-            "calls": "google-ads-tracking",
+            "chosen": "first-screen-check",
+            "calls": "paid-ads",
             "clients": "find-local-clients",
         }
         for goal, first in expected.items():

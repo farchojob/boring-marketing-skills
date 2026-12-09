@@ -1,0 +1,12 @@
+brand:
+  name: Farcholabs
+  slug: farcholabs
+  url: https://farcholabs.com
+  created: 2026-12-09
+  updated: 2026-12-09
+  category: software studio and product house (web + mobile builds for clients, own SaaS products)
+  depth: lite
+  services: [custom web apps, iOS and Android apps, AI-native SaaS]
+
+files:
+  preferences.md: { updated: 2026-12-09, owner: start-here }

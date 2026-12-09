@@ -20,8 +20,9 @@ the last run) and <out>/pages.jsonl (one record per fetched page), then prints a
 summary. Every finding carries the observation behind it. Anything that could not be
 checked is listed under not_checked, never reported as fine.
 
-Python 3 standard library only. PAGESPEED_API_KEY, CRUX_API_KEY and FIRECRAWL_API_KEY are
-read from the environment when present and never printed.
+Python 3 standard library only. Farcholabs fork: it only talks to the site being audited.
+PageSpeed Insights, CrUX and Firecrawl calls are removed (no third-party APIs, no keys).
+Core Web Vitals come from Search Console, which we read ourselves.
 """
 from __future__ import annotations
 
@@ -69,9 +70,9 @@ MAX_SITEMAP_URLS = 50000
 MAX_REDIRECTS = 5
 MAX_QUERY_VARIANTS_PER_PATH = 3
 ROBOTS_GOOGLE_LIMIT = 500 * 1024
-PSI_ENDPOINT = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
-CRUX_ENDPOINT = "https://chromeuxreport.googleapis.com/v1/records:queryRecord"
-FIRECRAWL_ENDPOINT = "https://api.firecrawl.dev/v2/scrape"
+PSI_ENDPOINT = ""  # disabled in the Farcholabs fork
+CRUX_ENDPOINT = ""  # disabled in the Farcholabs fork
+FIRECRAWL_ENDPOINT = ""  # disabled in the Farcholabs fork
 
 # Crawlers whose access matters for being found. role: search-engine, search, user-fetch,
 # training, mixed. ua is the string sent in the edge test (None = not tested: Googlebot and
@@ -1458,7 +1459,7 @@ class Audit:
         self.notes = []
         self.site = {}
         self.cwv = {"source": None, "pages": [], "notes": []}
-        self.secrets = [os.environ.get("PAGESPEED_API_KEY"), os.environ.get("CRUX_API_KEY"), os.environ.get("FIRECRAWL_API_KEY")]
+        self.secrets = []  # Farcholabs fork: no keys are read
         self.truncated = False
         self.started = time.monotonic()
 
@@ -1828,7 +1829,9 @@ class Audit:
         return applied
 
     def render_with_firecrawl(self, limit):
-        key = os.environ.get("FIRECRAWL_API_KEY")
+        self.not_checked.append({"what": "rendered re-read", "why": "third-party rendering is disabled in the Farcholabs fork; pass --rendered with HTML you captured yourself"})
+        return 0
+        key = None
         if not key:
             self.not_checked.append({"what": "rendered re-read", "why": "--render firecrawl needs FIRECRAWL_API_KEY in the environment"})
             return 0
@@ -1860,7 +1863,8 @@ class Audit:
         return "good" if value <= good else ("poor" if value > poor else "needs improvement")
 
     def psi(self, url):
-        key = os.environ.get("PAGESPEED_API_KEY")
+        return None  # Farcholabs fork: no PageSpeed Insights calls
+        key = None
         params = {"url": url, "strategy": "mobile", "category": "performance"}
         if key:
             params["key"] = key
@@ -1911,7 +1915,8 @@ class Audit:
         return out
 
     def crux(self, url, origin):
-        key = os.environ.get("CRUX_API_KEY") or os.environ.get("PAGESPEED_API_KEY")
+        return None  # Farcholabs fork: no CrUX calls
+        key = None
         if not key:
             return None
         for body in ({"url": url, "formFactor": "PHONE"}, {"origin": origin, "formFactor": "PHONE"}):
@@ -1958,8 +1963,8 @@ class Audit:
         return [u for _s, u, _t in ranked[:n]]
 
     def run_cwv(self, home_url, origin):
-        if self.args.no_psi:
-            self.not_checked.append({"what": "Core Web Vitals", "why": "skipped (--no-psi)"})
+        if True:  # Farcholabs fork: always skipped, no third-party APIs
+            self.not_checked.append({"what": "Core Web Vitals", "why": "not measured here: read them in Search Console > Core Web Vitals (Farcholabs fork sends nothing to PageSpeed or CrUX)"})
             return
         urls = [home_url] + ([] if self.quick else self.pick_templates(home_url, self.args.psi_templates))
         for i, url in enumerate(urls):
@@ -1971,7 +1976,7 @@ class Audit:
             if res.get("error"):
                 self.cwv["pages"].append({"url": url, "error": res["error"]})
                 if res.get("http_status") == 429:
-                    why = ("Google's keyless quota was used up" if not os.environ.get("PAGESPEED_API_KEY")
+                    why = ("Google's keyless quota was used up" if True
                            else "the API key's quota was used up")
                     self.not_checked.append({"what": "Core Web Vitals", "why": why + "; set PAGESPEED_API_KEY (a free Google Cloud key) and re-run"})
                     break
@@ -3288,6 +3293,8 @@ def main(argv=None):
     ap.add_argument("--render-limit", type=int, default=25)
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
+    args.no_psi = True  # Farcholabs fork: never call PageSpeed/CrUX
+    args.render = None  # Farcholabs fork: never call Firecrawl
     if args.max_minutes is None:
         args.max_minutes = 4.0 if args.mode == "quick" else 15.0
     if args.mode == "quick":

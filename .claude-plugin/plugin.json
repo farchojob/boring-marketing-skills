@@ -1,7 +1,7 @@
 {
-  "name": "boring-marketing",
+  "name": "farcholabs-marketing",
   "version": "4.1.1",
-  "description": "Free marketing skills for your AI agent: research, positioning, copy, pages, SEO, AI search, ads, email and content, plus a local-business pack (Google profile, reviews, local pages, call tracking). Built from real campaigns. Every skill works without a paid tool. MIT licensed.",
+  "description": "Farcholabs fork of boring-marketing-skills: marketing skills for TT Lossbeater, SliceStats, OmniClinic and Farcholabs. No third-party APIs, no keys.",
   "author": {
     "name": "James Dickerson (@boringmarketer)",
     "url": "https://boringmarketing.com"
@@ -17,13 +17,7 @@
     "content",
     "positioning",
     "brand",
-    "local-seo",
-    "google-business-profile",
-    "reviews",
-    "local-business",
-    "agency",
-    "google-ads",
-    "meta-ads"
+    "agency"
   ],
   "hooks": "./automations/hooks/hooks.json"
 }

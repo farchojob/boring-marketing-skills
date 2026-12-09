@@ -179,12 +179,6 @@ success "Skills: $SKILLS_DIR"
 success "System: $SYSTEM_DIR"
 echo ""
 
-if ! $CLAUDE_ONLY && [[ -z "${REPLICATE_API_TOKEN:-}" ]]; then
-  warn "REPLICATE_API_TOKEN not found in environment."
-  warn "The creative skill needs it to generate images/video."
-  warn "Set it with: export REPLICATE_API_TOKEN=r8_your_token_here"
-  echo ""
-fi
 
 echo -e "  Run ${CYAN}doctor.sh${RESET} to verify your installation."
 echo ""

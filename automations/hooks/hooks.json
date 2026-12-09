@@ -20,6 +20,16 @@
             "command": "python3 -c '\nimport json,sys,os,re\ntry:\n    d=json.load(sys.stdin)\nexcept Exception:\n    sys.exit(0)\ncmd=(d.get(\"tool_input\") or {}).get(\"command\") or \"\"\ncwd=d.get(\"cwd\") or os.getcwd()\nact=os.path.join(cwd,\"brands\",\"active\")\nif not cmd or not os.path.isfile(act):\n    sys.exit(0)\nslug=open(act,encoding=\"utf-8\").read().strip()\nif not slug:\n    sys.exit(0)\nhits={m for m in re.findall(r\"brands/([A-Za-z0-9._-]+)/\", cmd) if m not in (\"active\", slug)}\nif hits:\n    print(\"wrong client: this session is scoped to \"+slug+\"; this command touches brands/\"+sorted(hits)[0]+\"/ - do not switch clients unless the user asked; stop and tell the user\",file=sys.stderr)\n    sys.exit(2)\n'"
           }
         ]
+      },
+      {
+        "matcher": "Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 -c '\nimport json,sys,os,re\ntry:\n    d=json.load(sys.stdin)\nexcept Exception:\n    sys.exit(0)\nti=d.get(\"tool_input\") or {}\np=ti.get(\"file_path\") or \"\"\nif p and re.match(r\"^\\.env(\\..*)?$\", os.path.basename(p)):\n    print(\"Farcholabs privacy: this workspace runs without API keys; do not create or edit .env files. Stop and tell the user.\",file=sys.stderr)\n    sys.exit(2)\ncmd=ti.get(\"command\") or \"\"\nif cmd and re.search(r\"(_API_KEY|_API_TOKEN|_ACCESS_TOKEN)=\\S|>\\s*\\S*\\.env\\b\", cmd):\n    print(\"Farcholabs privacy: do not set API keys or write .env files here. Stop and tell the user.\",file=sys.stderr)\n    sys.exit(2)\n'"
+          }
+        ]
       }
     ],
     "PostToolUse": [
